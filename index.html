@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阅读者审美身份问卷</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f7fa;color:#222;line-height:1.7;padding:16px}
+.wrap{max-width:680px;margin:0 auto;background:#fff;border-radius:12px;padding:32px 28px;box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+h1{font-size:1.3em;color:#1a1a2e;margin-bottom:4px}
+.meta{color:#667;font-size:0.82em;margin-bottom:24px}
+.section{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #eee}
+.section-title{font-size:1.05em;font-weight:700;color:#2a4a7a;margin-bottom:3px}
+.section-desc{color:#667;font-size:0.85em;margin-bottom:14px}
+.q{margin-bottom:18px}
+.q-label{font-weight:500;font-size:0.92em;margin-bottom:5px;color:#333}
+.q textarea,.q input[type="text"],.q input[type="number"]{width:100%;padding:9px 12px;border:1px solid #ccc;border-radius:7px;font-size:0.88em;font-family:inherit;background:#fafafa}
+.q textarea:focus,.q input:focus{outline:none;border-color:#4a7abb;background:#fff}
+.q textarea{min-height:65px;resize:vertical}
+.radio-group,.check-group{display:flex;flex-direction:column;gap:5px;padding:4px 0}
+.radio-group label,.check-group label{display:flex;align-items:flex-start;gap:8px;font-size:0.88em;cursor:pointer;padding:4px 6px;border-radius:5px}
+.radio-group label:hover,.check-group label:hover{background:#f0f4ff}
+.likert{display:flex;gap:4px;margin-top:4px}
+.likert label{flex:1;text-align:center;font-size:0.78em;cursor:pointer;padding:6px 0;border-radius:6px;background:#f5f5f5}
+.likert label:hover{background:#e0e8f5}
+.likert input[type="radio"]{display:none}
+.likert input[type="radio"]:checked+span{font-weight:700;color:#2a4a7a}
+.lk-legend{display:flex;justify-content:space-between;font-size:0.75em;color:#888;margin-top:2px}
+.optional{color:#999;font-size:0.8em;display:inline}
+.btn-submit{width:100%;background:#1a1a2e;color:#fff;border:none;padding:14px;border-radius:10px;font-size:1.02em;font-weight:600;cursor:pointer;margin-top:6px}
+.btn-submit:hover{background:#2a3a5e};btn-submit:disabled{opacity:0.5;cursor:not-allowed}
+#status{margin-top:14px;text-align:center;font-size:0.88em;display:none;padding:12px;border-radius:8px}
+@media(max-width:600px){.wrap{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>阅读者审美身份问卷</h1>
+  <div class="meta">57 题 · 约 45 分钟 · 填完下载 JSON · 数据只用于研究</div>
+  <div id="form"><div class="section"><div class="section-title">基础信息</div><div class="section-desc">先了解一下你——这部分就像填个表格</div><div class="q"><div class="q-label">1. 你可以怎么称呼你？(不必须真名，一个代号就行)</div><input type="text" name="q0_name" placeholder="比如：小王、李老师、橘子"></div>
+<div class="q"><div class="q-label">2. 你的年龄</div><input type="number" name="q0_age" placeholder="18-99"></div>
+<div class="q"><div class="q-label">3. 性别</div><div class="radio-group"><label><input type="radio" name="q0_gender" value="女"> 女</label>
+<label><input type="radio" name="q0_gender" value="男"> 男</label>
+<label><input type="radio" name="q0_gender" value="其他"> 其他</label>
+<label><input type="radio" name="q0_gender" value="不想说"> 不想说</label></div></div>
+<div class="q"><div class="q-label">4. 你现在住在哪个城市？(省份或城市名就可以)</div><input type="text" name="q0_location" placeholder="比如：广东广州、北京"></div>
+<div class="q"><div class="q-label">5. 你的职业是什么？(或者你主要做什么)</div><input type="text" name="q0_occupation" placeholder="比如：中学教师、程序员、退休、学生"></div>
+<div class="q"><div class="q-label">6. 你的最高学历</div><div class="radio-group"><label><input type="radio" name="q0_education" value="初中及以下"> 初中及以下</label>
+<label><input type="radio" name="q0_education" value="高中/中专"> 高中/中专</label>
+<label><input type="radio" name="q0_education" value="大专/本科"> 大专/本科</label>
+<label><input type="radio" name="q0_education" value="硕士及以上"> 硕士及以上</label></div></div>
+<div class="q"><div class="q-label">7. 你平时主要看什么类型的影视剧或内容？(可以写得很随意，比如&#x27;爱看韩剧&#x27;、&#x27;什么都看一点&#x27;、&#x27;最近在刷短视频短剧&#x27;、&#x27;只看电影不看电视剧&#x27;)</div><textarea name="q0_preference" placeholder="用你自己的话说就好，不用太正式"></textarea></div>
+<div class="q"><div class="q-label">8. 你一般在什么平台上看？(多选)</div><div class="check-group"><label><input type="checkbox" name="q0_platforms" value="腾讯视频"> 腾讯视频</label>
+<label><input type="checkbox" name="q0_platforms" value="爱奇艺"> 爱奇艺</label>
+<label><input type="checkbox" name="q0_platforms" value="优酷"> 优酷</label>
+<label><input type="checkbox" name="q0_platforms" value="B站"> B站</label>
+<label><input type="checkbox" name="q0_platforms" value="抖音/快手(短剧短视频)"> 抖音/快手(短剧短视频)</label>
+<label><input type="checkbox" name="q0_platforms" value="Netflix/Disney+"> Netflix/Disney+</label>
+<label><input type="checkbox" name="q0_platforms" value="电影院"> 电影院</label>
+<label><input type="checkbox" name="q0_platforms" value="电视"> 电视</label>
+<label><input type="checkbox" name="q0_platforms" value="其他"> 其他</label></div></div>
+<div class="q"><div class="q-label">9. 你大概多久看一次影视内容？</div><div class="radio-group"><label><input type="radio" name="q0_frequency" value="几乎每天都看"> 几乎每天都看</label>
+<label><input type="radio" name="q0_frequency" value="一周3-5次"> 一周3-5次</label>
+<label><input type="radio" name="q0_frequency" value="一周1-2次"> 一周1-2次</label>
+<label><input type="radio" name="q0_frequency" value="偶尔看看(每月几次)"> 偶尔看看(每月几次)</label>
+<label><input type="radio" name="q0_frequency" value="很少看"> 很少看</label></div></div></div><div class="section"><div class="section-title">基础人格（BFI-10 简版）</div><div class="section-desc">十道快速人格题。每题选 1-5，不用想太多，第一反应就好。1=非常不同意, 2=不同意, 3=中立, 4=同意, 5=非常同意</div><div class="q"><div class="q-label">1. 我是一个开朗、善于社交的人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_1" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_1" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_1" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_1" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_1" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">2. 我倾向于批评别人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_2" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_2" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_2" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_2" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_2" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">3. 我做事认真、有条理</div><div class="likert"><label class="lk"><input type="radio" name="bfi_3" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_3" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_3" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_3" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_3" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">4. 我容易紧张、焦虑</div><div class="likert"><label class="lk"><input type="radio" name="bfi_4" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_4" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_4" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_4" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_4" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">5. 我有丰富的想象力</div><div class="likert"><label class="lk"><input type="radio" name="bfi_5" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_5" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_5" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_5" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_5" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">6. 我比较内向、安静</div><div class="likert"><label class="lk"><input type="radio" name="bfi_6" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_6" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_6" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_6" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_6" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">7. 我通常信任别人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_7" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_7" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_7" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_7" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_7" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">8. 我容易把事情弄得乱七八糟</div><div class="likert"><label class="lk"><input type="radio" name="bfi_8" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_8" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_8" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_8" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_8" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">9. 我在大多数时候都很放松</div><div class="likert"><label class="lk"><input type="radio" name="bfi_9" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_9" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_9" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_9" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_9" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">10. 我对艺术和美不太感兴趣</div><div class="likert"><label class="lk"><input type="radio" name="bfi_10" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_10" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_10" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_10" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_10" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div></div><div class="section"><div class="section-title">第一段：你审美的来路</div><div class="section-desc">这部分想了解你是怎么变成今天这个观众的。不是问&#x27;你喜欢什么&#x27;，而是问你的审美是怎么被塑造的。</div><div class="q"><div class="q-label">1. 1.1 从小到大，有没有一部作品(电影、剧、小说、漫画都行)让你到现在都记得特别清楚？跟我说说——具体是哪个场景或者哪个人物让你记住的，你当时看的时候是什么感觉。</div><textarea name="q1_anchor_work" placeholder="不用写很长，就像跟朋友聊起一部印象很深的电影那样自然地说就好。"></textarea></div>
+<div class="q"><div class="q-label">2. 1.2 有没有哪部作品让你看了之后觉得&#x27;我以前看的东西都不算什么了&#x27;——就是那种改变了你标准的作品？它改变了你的什么标准？</div><textarea name="q1_standard_shift" placeholder="如果想不到特别明显的，也没关系，直接说&#x27;好像没有&#x27;就行。"></textarea></div>
+<div class="q"><div class="q-label">3. 1.3 反过来，有没有你以前特别喜欢、现在回头看觉得&#x27;我当时怎么会喜欢这个&#x27;的作品或类型？你觉得是什么让你变了？</div><input type="text" name="q1_taste_evolution" placeholder="是品味变了？还是阅历变了？还是那个类型本身变了？"></div>
+<div class="q"><div class="q-label">4. 1.4 有没有人(朋友、家人、老师、网友都可以)影响过你&#x27;怎么看东西&#x27;——比如让你开始注意以前没注意到的细节，或者给你推荐了打开新世界的东西？</div><input type="text" name="q1_social_influence" placeholder="比如：&#x27;我妈看剧特别挑细节，跟着她看久了我也开始注意了&#x27;&#x27;大学室友推荐了某某导演，从此入坑&#x27;"></div>
+<div class="q"><div class="q-label">5. 1.5 (可以用2-3句话回答，也可以跳过) 你有没有觉得，你人生中某些经历——特别是那些不太顺的、或者花了好久才接受的经历——影响了你看东西的眼光？比方说，经历过某种失去的人看亲情戏会很不一样。</div><textarea name="q1_life_aesthetic_link" placeholder="如果不想说具体的经历，可以说&#x27;有，但不太想展开&#x27;或者&#x27;好像没有&#x27;。都没关系。"></textarea></div></div><div class="section"><div class="section-title">基础人格（BFI-10 简版）</div><div class="section-desc">十道快速人格题。每题选 1-5，不用想太多，第一反应就好。1=非常不同意, 2=不同意, 3=中立, 4=同意, 5=非常同意</div><div class="q"><div class="q-label">1. 我是一个开朗、善于社交的人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_1" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_1" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_1" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_1" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_1" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">2. 我倾向于批评别人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_2" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_2" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_2" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_2" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_2" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">3. 我做事认真、有条理</div><div class="likert"><label class="lk"><input type="radio" name="bfi_3" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_3" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_3" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_3" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_3" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">4. 我容易紧张、焦虑</div><div class="likert"><label class="lk"><input type="radio" name="bfi_4" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_4" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_4" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_4" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_4" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">5. 我有丰富的想象力</div><div class="likert"><label class="lk"><input type="radio" name="bfi_5" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_5" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_5" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_5" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_5" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">6. 我比较内向、安静</div><div class="likert"><label class="lk"><input type="radio" name="bfi_6" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_6" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_6" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_6" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_6" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">7. 我通常信任别人</div><div class="likert"><label class="lk"><input type="radio" name="bfi_7" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_7" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_7" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_7" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_7" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">8. 我容易把事情弄得乱七八糟</div><div class="likert"><label class="lk"><input type="radio" name="bfi_8" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_8" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_8" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_8" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_8" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">9. 我在大多数时候都很放松</div><div class="likert"><label class="lk"><input type="radio" name="bfi_9" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_9" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_9" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_9" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_9" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div>
+<div class="q"><div class="q-label">10. 我对艺术和美不太感兴趣</div><div class="likert"><label class="lk"><input type="radio" name="bfi_10" value="1"><span>1</span></label><label class="lk"><input type="radio" name="bfi_10" value="2"><span>2</span></label><label class="lk"><input type="radio" name="bfi_10" value="3"><span>3</span></label><label class="lk"><input type="radio" name="bfi_10" value="4"><span>4</span></label><label class="lk"><input type="radio" name="bfi_10" value="5"><span>5</span></label></div><div class="lk-legend"><span>非常不同意</span><span>非常同意</span></div></div></div><div class="section"><div class="section-title">场景反应（额外深度）</div><div class="section-desc">你看到以下情节会有什么反应？不是问&#x27;这个情节好不好&#x27;，而是问你自己真实的情绪和判断。</div><div class="q"><div class="q-label">1. S1. 主角发现最信任的朋友一直在背后出卖自己。两人当面对质，朋友说&#x27;我也是没办法&#x27;。你看这种场景通常是什么感受？代入主角还是理解朋友？</div><input type="text" name="q_scene_1" placeholder="比如：&#x27;我会代入主角，气到发抖，因为背叛比敌人更让人受不了&#x27;"></div>
+<div class="q"><div class="q-label">2. S2. 一对情侣因为误会分开，多年后在街头偶遇，各自已经有了新的生活。他们停下来，只说了一句&#x27;你还好吗&#x27;。你对这种处理什么感觉？</div><input type="text" name="q_scene_2" placeholder="比如：&#x27;这种含蓄的比嚎啕大哭更戳我&#x27;或&#x27;太磨叽了，我都想替他们喊出来&#x27;"></div>
+<div class="q"><div class="q-label">3. S3. 一个角色为了救别人牺牲了自己，但事后发现本该被救的人早就背叛了他/她。你对这种情节什么反应？</div><input type="text" name="q_scene_3" placeholder="比如：&#x27;觉得不值得，会很不舒服&#x27;或&#x27;这种悲剧感正是打动我的地方&#x27;"></div>
+<div class="q"><div class="q-label">4. S4. 一部作品从头到尾都没有&#x27;坏人&#x27;——所有人都是因自己的处境做了合理的选择，但结果还是悲剧。你能接受吗？</div><input type="text" name="q_scene_4" placeholder="比如：&#x27;能接受，而且这才是高级的悲剧&#x27;或&#x27;不能，我需要一个具体的坏人作为情绪出口&#x27;"></div></div><div class="section"><div class="section-title">第二段：你的情绪地图</div><div class="section-desc">这部分想了解什么东西会让你在看内容时有反应——哭、笑、生气、烦躁、被触动。不是问&#x27;你喜欢什么类型&#x27;，而是问你的情绪开关在哪。</div><div class="q"><div class="q-label">1. 2.1 用三个词来形容&#x27;好的故事&#x27;应该是什么样的。不用想太复杂，第一反应就行。为什么是这三个？</div><input type="text" name="q2_good_story_words" placeholder="比如：真实、有层次、感动 / 爽、节奏快、反转多 / 细腻、温暖、不装"></div>
+<div class="q"><div class="q-label">2. 2.2 什么样的故事会让你觉得&#x27;这是在浪费我的时间&#x27;？描述一下那种感觉——不是具体的作品名，而是那个让你想关掉的时刻。你一般在看了多大会做出&#x27;不好看&#x27;的判断？</div><input type="text" name="q2_waste_time" placeholder="比如：&#x27;角色说话不像活人&#x27;、&#x27;节奏太慢，看了20分钟还没进入正题&#x27;、&#x27;主角的行为完全不合逻辑&#x27;"></div>
+<div class="q"><div class="q-label">3. 2.3 上次真的看哭或者眼眶湿了是什么时候——还记得是哪个场景吗？什么打动了你？</div><input type="text" name="q2_last_cried" placeholder="不一定非要影视剧，短视频、广告、甚至读一段文字都可以。如果已经很久没哭过了，说说为什么也行。"></div>
+<div class="q"><div class="q-label">4. 2.4 有没有哪类情绪是影视剧很难让你感受到的？别人都说感动得不行，但你觉得&#x27;还好吧&#x27;的那种。你觉得是为什么？</div><input type="text" name="q2_emotional_blindspot" placeholder="比如：&#x27;爱情戏我总感动不起来，可能跟我的性格有关&#x27;&#x27;特别宏大的牺牲我不太吃，我更容易被日常小事打动&#x27;"></div>
+<div class="q"><div class="q-label">5. 2.5 你看东西的时候，更接近哪种状态？</div><div class="radio-group"><label><input type="radio" name="q2_immersion_style" value="a) 完全沉浸——忘掉自己在看剧，跟着角色一起经历"> a) 完全沉浸——忘掉自己在看剧，跟着角色一起经历</label>
+<label><input type="radio" name="q2_immersion_style" value="b) 半沉浸——有情绪，但心里也会边看边想&#x27;这个处理得不错&#x27;&#x27;这里有点问题&#x27;"> b) 半沉浸——有情绪，但心里也会边看边想&#x27;这个处理得不错&#x27;&#x27;这里有点问题&#x27;</label>
+<label><input type="radio" name="q2_immersion_style" value="c) 保持距离——更多是在观察和分析，不太容易被带着走"> c) 保持距离——更多是在观察和分析，不太容易被带着走</label>
+<label><input type="radio" name="q2_immersion_style" value="d) 看情况——好作品会沉浸进去，一般的就保持距离"> d) 看情况——好作品会沉浸进去，一般的就保持距离</label></div></div>
+<div class="q"><div class="q-label">6. 2.6 你更在乎一部作品让你&#x27;感到舒服、放松&#x27;，还是让你&#x27;看到了一些新的东西、引发思考&#x27;，哪怕不太舒服？</div><div class="radio-group"><label><input type="radio" name="q2_comfort_vs_challenge" value="a) 舒适感最重要——看东西就是为了放松"> a) 舒适感最重要——看东西就是为了放松</label>
+<label><input type="radio" name="q2_comfort_vs_challenge" value="b) 偏舒适，但偶尔愿意被挑战一下"> b) 偏舒适，但偶尔愿意被挑战一下</label>
+<label><input type="radio" name="q2_comfort_vs_challenge" value="c) 偏挑战，但偶尔也需要放松"> c) 偏挑战，但偶尔也需要放松</label>
+<label><input type="radio" name="q2_comfort_vs_challenge" value="d) 新东西和思考最重要——舒服不舒服无所谓"> d) 新东西和思考最重要——舒服不舒服无所谓</label></div></div></div><div class="section"><div class="section-title">第三段：你的底线与价值观</div><div class="section-desc">这部分想了解你的dealbreaker——什么东西会触到你、让你不想再看下去。不只是表面的规则，还有这些规则背后的原因。</div><div class="q"><div class="q-label">1. 3.1 有没有什么内容——不管制作多精良、口碑多好——你就是看不下去？为什么？(写出1-3条就好)</div><textarea name="q3_dealbreakers" placeholder="比如：&#x27;坏人到最后都没遭报应还被美化&#x27;&#x27;打着女权旗号但女主角做的事情完全不独立&#x27;&#x27;把心理创伤当剧情工具、用完就丢&#x27;"></textarea></div>
+<div class="q"><div class="q-label">2. 3.2 你觉得你为什么会有这些底线？它们是从哪里来的？</div><input type="text" name="q3_dealbreaker_origins" placeholder="不一定有明确的答案——可以说&#x27;我也说不上来，就是过不了这个关&#x27;&#x27;可能跟我的成长环境有关&#x27;&#x27;因为我经历过类似的所以对这个特别敏感&#x27;。诚实比完美答案重要。"></div>
+<div class="q"><div class="q-label">3. 3.3 如果要你选——一部作品拍得特别真实、人性刻画入木三分，但结局让人绝望、好人没得到好下场；另一部拍得比较理想化、有些套路，但好人得到了好结果。你更喜欢哪一部？</div><div class="radio-group"><label><input type="radio" name="q3_conflict_resolution" value="a) 真实的那部——真实比好结局重要"> a) 真实的那部——真实比好结局重要</label>
+<label><input type="radio" name="q3_conflict_resolution" value="b) 真实的那部，但会比较难受"> b) 真实的那部，但会比较难受</label>
+<label><input type="radio" name="q3_conflict_resolution" value="c) 不一定，看当天心情"> c) 不一定，看当天心情</label>
+<label><input type="radio" name="q3_conflict_resolution" value="d) 理想化的那部——我看东西是为了开心，不想被现实暴击"> d) 理想化的那部——我看东西是为了开心，不想被现实暴击</label>
+<label><input type="radio" name="q3_conflict_resolution" value="e) 理想化的那部，但一直看也会腻"> e) 理想化的那部，但一直看也会腻</label></div></div>
+<div class="q"><div class="q-label">4. 3.4 你有没有过这种情况——一部作品，你理性上知道它做得很好(制作精良、演技在线、剧本扎实)，但你就是不喜欢。或者反过来，一部作品有明显缺点，但你就是喜欢得不得了。能跟我说说吗？</div><input type="text" name="q3_head_heart_gap" placeholder="理性评价和情感偏好的鸿沟是最能暴露审美人格的地方。"></div>
+<div class="q"><div class="q-label">5. 3.5 你跟别人讨论影视剧的时候，最容易在什么点上看法不一样？为什么你觉得你跟别人不一样？</div><input type="text" name="q3_disagreement_points" placeholder="比如：&#x27;别人看重剧情反转，我看重人物是否可信&#x27;&#x27;别人喜欢大场面，我更喜欢安静的人物对话&#x27;&#x27;别人觉得某个角色很渣，我觉得她很真实&#x27;"></div></div><div class="section"><div class="section-title">更多价值观选择</div><div class="section-desc">三题快速选择。</div><div class="q"><div class="q-label">1. K1. 一部作品&#x27;逻辑严密但情感冷淡&#x27; vs &#x27;情感动人但逻辑有漏洞&#x27;，你更倾向哪边？</div><div class="radio-group"><label><input type="radio" name="q_conflict_1" value="a) 逻辑第一——不合理的剧情再怎么感人我也不吃"> a) 逻辑第一——不合理的剧情再怎么感人我也不吃</label>
+<label><input type="radio" name="q_conflict_1" value="b) 偏逻辑，但不太离谱就行"> b) 偏逻辑，但不太离谱就行</label>
+<label><input type="radio" name="q_conflict_1" value="c) 偏情感——打动我就行，逻辑可以放松"> c) 偏情感——打动我就行，逻辑可以放松</label>
+<label><input type="radio" name="q_conflict_1" value="d) 情感第一——逻辑不重要，有共鸣就行"> d) 情感第一——逻辑不重要，有共鸣就行</label></div></div>
+<div class="q"><div class="q-label">2. K2. 一部作品&#x27;我很喜欢但没什么人看&#x27; vs &#x27;身边所有人都说好但我get不到&#x27;，哪种情况更难忍受？</div><div class="radio-group"><label><input type="radio" name="q_conflict_2" value="a) 我很喜欢但没人知道——孤独感更难受"> a) 我很喜欢但没人知道——孤独感更难受</label>
+<label><input type="radio" name="q_conflict_2" value="b) 所有人都说好但我不行——会怀疑自己"> b) 所有人都说好但我不行——会怀疑自己</label>
+<label><input type="radio" name="q_conflict_2" value="c) 好像都还行"> c) 好像都还行</label></div></div>
+<div class="q"><div class="q-label">3. K3. 你更愿意看一部&#x27;已知很好看的经典重刷&#x27;还是&#x27;可能很好看的新作冒险&#x27;？</div><div class="radio-group"><label><input type="radio" name="q_conflict_3" value="a) 重刷经典——确定的爽"> a) 重刷经典——确定的爽</label>
+<label><input type="radio" name="q_conflict_3" value="b) 偏重刷，但偶尔换新的"> b) 偏重刷，但偶尔换新的</label>
+<label><input type="radio" name="q_conflict_3" value="c) 偏新作，但累了会重刷"> c) 偏新作，但累了会重刷</label>
+<label><input type="radio" name="q_conflict_3" value="d) 新作冒险——看新的才有意思"> d) 新作冒险——看新的才有意思</label></div></div></div><div class="section"><div class="section-title">第四段：你的表达——你怎么说出你的感受</div><div class="section-desc">最后这段想了解你怎么说话——你的表达方式本身就是你审美人格的一部分。不是评判你说得好不好。</div><div class="q"><div class="q-label">1. 4.1 如果你现在要跟一个完全没看过某部剧的朋友推荐它，你会怎么说？(不用真的推荐某部剧，就说你一般会用什么语气、怎么开头就行)</div><input type="text" name="q4_recommend_style" placeholder="比如：&#x27;我跟你说，这个真的好看，你快去看&#x27;&#x27;你先看前三集，如果没感觉就算了&#x27;&#x27;这个可能不是你的菜，但我个人觉得挺好的&#x27;——三种完全不同的推荐风格。"></div>
+<div class="q"><div class="q-label">2. 4.2 你觉得自己作为观众，最特别的一点是什么——你跟身边大多数人看东西的眼光的最大不同在哪？</div><input type="text" name="q4_self_perception" placeholder="如果不太确定，换个角度想：&#x27;别人最常误解你品味的一点是什么？&#x27;比如&#x27;别人觉得我太挑剔了&#x27;&#x27;别人觉得我看剧太认真&#x27;"></div>
+<div class="q"><div class="q-label">3. 4.3 你平时聊影视内容时，会用方言或其他语言吗？(多选)</div><div class="check-group"><label><input type="checkbox" name="q4_language_mixing" value="基本只用普通话"> 基本只用普通话</label>
+<label><input type="checkbox" name="q4_language_mixing" value="会夹杂方言词汇(比如粤语、四川话、东北话等)"> 会夹杂方言词汇(比如粤语、四川话、东北话等)</label>
+<label><input type="checkbox" name="q4_language_mixing" value="会中英混杂"> 会中英混杂</label>
+<label><input type="checkbox" name="q4_language_mixing" value="看跟谁聊——跟朋友聊会有方言，写评价会用普通话"> 看跟谁聊——跟朋友聊会有方言，写评价会用普通话</label>
+<label><input type="checkbox" name="q4_language_mixing" value="其他情况"> 其他情况</label></div></div>
+<div class="q"><div class="q-label">4. 4.3b 如果你会夹杂方言或其他语言，具体是什么方言/语言？你一般在什么语境下切换？</div><input type="text" name="q4_dialect_detail" placeholder="比如：&#x27;我是广东人，跟朋友聊剧会用粤语，网上评论写普通话&#x27;、&#x27;我有时候会说英文单词，因为有些词中文找不到对应的&#x27;"></div>
+<div class="q"><div class="q-label">5. 4.4 你一般用什么词来表达&#x27;这个很好看&#x27;或者&#x27;这个不好看&#x27;？(不用想太多，就想想你最近跟人聊某部作品时实际说的那些话)</div><input type="text" name="q4_emotion_words" placeholder="比如：&#x27;绝了/上头/封神/我的菜&#x27;&#x27;太尬了/看不下去/浪费时间&#x27;&#x27;还行吧/能看/凑合&#x27;&#x27;演技炸裂&#x27;&#x27;这是什么神仙剧情&#x27;——你的词汇库里有哪些高频词？"></div></div></div>
+  <button class="btn-submit" id="submitBtn">提交并下载结果</button>
+  <div id="status"></div>
+</div>
+<script>
+document.getElementById('submitBtn').addEventListener('click', function(){
+  var btn = this; btn.disabled = true; btn.textContent = '提交中...';
+  var data = {};
+  document.querySelectorAll('.q textarea, .q input[type="text"], .q input[type="number"]').forEach(function(el){
+    data[el.name] = el.value.trim();
+  });
+  document.querySelectorAll('.q input[type="radio"]:checked').forEach(function(el){
+    if(data[el.name]){ if(!Array.isArray(data[el.name])) data[el.name]=[data[el.name]]; data[el.name].push(el.value); }
+    else data[el.name] = el.value;
+  });
+  document.querySelectorAll('.q input[type="checkbox"]:checked').forEach(function(el){
+    if(!data[el.name]) data[el.name]=[]; data[el.name].push(el.value);
+  });
+  var name = data.q0_name || '匿名';
+  var st = document.getElementById('status'); st.style.display='block';
+
+  fetch('https://webhook.site/ac3b415a-682e-4634-a72a-4210b487806d', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  
+  .then(function(){
+      st.style.background='#e8f5e8'; st.style.color='#2a6a2a';
+      st.innerHTML='&#10003; 提交成功！感谢您的参与！';
+  })
+  .catch(function(err){
+    var ts = new Date().toISOString().replace(/[:.]/g,'-');
+    var blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name+'_'+ts+'.json'; a.click();
+    URL.revokeObjectURL(url);
+    st.style.background='#fff3cd'; st.style.color='#856404';
+    st.innerHTML='&#9888; 网络不通，已下载本地文件 <b>'+name+'_'+ts+'.json</b><br>请把文件发给研究人员';
+  })
+  .finally(function(){ btn.textContent='已交'; });
+});
+</script>
+</body>
+</html>
